@@ -3,6 +3,7 @@
 import re
 from importlib.metadata import metadata, version
 
+import pytest
 from packaging.version import Version
 
 import clappform
@@ -50,11 +51,12 @@ def test_generated_surface_imports() -> None:
     assert request.collection == "orders"
 
 
-def test_nbflow_is_excluded() -> None:
+@pytest.mark.parametrize("package", ["nbflow", "platform"])
+def test_internal_protos_are_excluded(package: str) -> None:
     from pathlib import Path
 
     gen = Path(clappform.__file__).parent / "gen" / "clappform"
-    assert not (gen / "nbflow").exists()
+    assert not (gen / package).exists()
 
 
 def _floor(requirement: str) -> Version:
