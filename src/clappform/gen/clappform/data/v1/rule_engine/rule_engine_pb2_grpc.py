@@ -72,6 +72,11 @@ class RuleManagementStub(object):
                 request_serializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleRequest.SerializeToString,
                 response_deserializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleResponse.FromString,
                 _registered_method=True)
+        self.RunRuleNow = channel.unary_unary(
+                '/clappform.data.v1.rule_engine.RuleManagement/RunRuleNow',
+                request_serializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowRequest.SerializeToString,
+                response_deserializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowResponse.FromString,
+                _registered_method=True)
         self.ListRuleExecutions = channel.unary_unary(
                 '/clappform.data.v1.rule_engine.RuleManagement/ListRuleExecutions',
                 request_serializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.ListRuleExecutionsRequest.SerializeToString,
@@ -127,9 +132,11 @@ class RuleManagementServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def PreviewRule(self, request, context):
-        """Evaluate a rule WITHOUT writing log or dispatching. Returns matched
-        count, top-5 sample documents, resolved recipient count (post
-        opt-out), and the rendered subject/body for the first recipient.
+        """Evaluate a rule WITHOUT writing log or dispatching. Returns
+        matched count, top-5 sample documents, resolved recipient count
+        (post opt-out), opted-out count, a capped sample of resolved
+        recipient emails, and the rendered subject/body for the first
+        recipient. Safe to call against an unsaved rule.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -139,6 +146,19 @@ class RuleManagementServicer(object):
         """Force an immediate evaluation of a saved rule with cooldown
         bypassed. Sends only to the rule creator (never to the rule's normal
         recipient list). Writes an execution log with is_test=true.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RunRuleNow(self, request, context):
+        """Force an immediate evaluation of a saved rule against its normal
+        recipient list, bypassing cooldown. Unlike TestFireRule, this is
+        intended for operator replay after an incident: dispatch goes to
+        the real recipients and the execution log is marked status="replay"
+        so cooldown logic and audit dashboards can distinguish the run from
+        a scheduled fire. Optional since/until override the evaluation
+        window for absence and aggregate_threshold rules.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -189,6 +209,11 @@ def add_RuleManagementServicer_to_server(servicer, server):
                     servicer.TestFireRule,
                     request_deserializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleRequest.FromString,
                     response_serializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleResponse.SerializeToString,
+            ),
+            'RunRuleNow': grpc.unary_unary_rpc_method_handler(
+                    servicer.RunRuleNow,
+                    request_deserializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowRequest.FromString,
+                    response_serializer=clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowResponse.SerializeToString,
             ),
             'ListRuleExecutions': grpc.unary_unary_rpc_method_handler(
                     servicer.ListRuleExecutions,
@@ -387,6 +412,33 @@ class RuleManagement(object):
             '/clappform.data.v1.rule_engine.RuleManagement/TestFireRule',
             clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleRequest.SerializeToString,
             clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.TestFireRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RunRuleNow(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/clappform.data.v1.rule_engine.RuleManagement/RunRuleNow',
+            clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowRequest.SerializeToString,
+            clappform_dot_data_dot_v1_dot_rule__engine_dot_rule__engine__pb2.RunRuleNowResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -107,6 +107,22 @@ two members of one `oneof` raises `TypeError` instead of keeping the last.
 `seed_collection_slug()`, `seed_query()`, `records()`, `reset()`,
 `include_unreleased` and stubs that raise.
 
+### Proto pin: `commons` v1.7.2 → v2.1.2
+
+The generated surface is regenerated from `commons` v2.1.2. Every change adds to
+it: no RPC, message or field is removed or renamed.
+
+- `cf.auth.security_profile` gains `read_one`, `generate_keypair` and
+  `rotate_keypair`. `create_security_profile` and `update_security_profile` take
+  `issuer_url`, `role_claim`, `scopes`, `role_mappings`, `scim_token` and
+  `auth_method`.
+- `cf.data.rule` gains `run_rule_now`, which replays a saved rule, bypasses its
+  cooldown and notifies the real recipients. `PreviewRuleResponse` carries
+  `opted_out_count` and `recipient_emails`.
+- `cf.notifier.direct.send_email` and the batch `EmailContent` message take
+  `layout`, `subtitle`, `blocks`, `locale` and `preview_text`.
+- The chat `Widget` message takes `deep_dive` and `pagination`.
+
 ### Generated method names and arguments
 
 Changes since `6.0.0a1` to how the service layer names things:

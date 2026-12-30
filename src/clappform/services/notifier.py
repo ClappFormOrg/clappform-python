@@ -244,6 +244,11 @@ class DirectManagement(_runtime.ServiceBase):
         theme: _m_clappform_notifier_v1_direct_direct.DirectTheme | int | str | None = None,
         facts: dict[str, str] | None = None,
         actions: Sequence[_m_clappform_notifier_v1_direct_direct.DirectAction | Mapping[str, Any]] | None = None,
+        layout: _m_clappform_notifier_v1_batch_batch.EmailLayout | int | str | None = None,
+        subtitle: str | None = None,
+        blocks: Sequence[_m_clappform_notifier_v1_batch_batch.EmailBlock | Mapping[str, Any]] | None = None,
+        locale: str | None = None,
+        preview_text: str | None = None,
         timeout: float | None = None,
         metadata: tuple[tuple[str, str], ...] | None = None,
         location: str | None = None,
@@ -256,14 +261,23 @@ class DirectManagement(_runtime.ServiceBase):
 
         Args:
             to: Recipient email address
+            body: Required unless blocks is non-empty
+            is_html: is_html is superseded by blocks and kept for existing callers. When true,
+                body is HTML that the Hub sanitizes before rendering; when false, body is
+                plain text.
             template_id: template_id overrides the default SendGrid template for this send.
             connection_id: connection_id selects a specific tenant connection; defaults to the primary configured connection.
             priority: priority controls urgency and visual rendering. Defaults to HIGH.
             theme: theme sets the semantic colour/icon. Defaults to INFO.
             facts: facts are key-value metadata displayed as a structured table in the message.
             actions: actions are CTA buttons appended to the message.
+            layout: layout selects the header style. UNSPECIFIED renders COMPACT. Rejected with template_id.
+            subtitle: subtitle renders under the title.
+            blocks: blocks are typed content elements rendered in order after body.
+            locale: locale selects the language of built-in labels: "", "en" or "nl". Empty means "en".
+            preview_text: preview_text is the inbox preview line. Empty uses the subject.
         """
-        _provided = {_k: _v for _k, _v in (("to", to), ("subject", subject), ("body", body), ("is_html", is_html), ("template_id", template_id), ("connection_id", connection_id), ("priority", priority), ("theme", theme), ("facts", facts), ("actions", actions),) if _v is not None}
+        _provided = {_k: _v for _k, _v in (("to", to), ("subject", subject), ("body", body), ("is_html", is_html), ("template_id", template_id), ("connection_id", connection_id), ("priority", priority), ("theme", theme), ("facts", facts), ("actions", actions), ("layout", layout), ("subtitle", subtitle), ("blocks", blocks), ("locale", locale), ("preview_text", preview_text),) if _v is not None}
         _request = _runtime.build_request(_m_clappform_notifier_v1_direct_direct.DirectEmailRequest, request, _provided)
         return self._caller.invoke(
             "unary_unary",

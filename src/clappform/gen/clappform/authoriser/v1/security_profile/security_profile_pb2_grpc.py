@@ -40,6 +40,11 @@ class SecurityProfileManagementStub(object):
                 request_serializer=clappform_dot_v1_dot_commons_dot_commons__pb2.PaginationRequest.SerializeToString,
                 response_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authorities.FromString,
                 _registered_method=True)
+        self.ReadOne = channel.unary_unary(
+                '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/ReadOne',
+                request_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.ReadOneRequest.SerializeToString,
+                response_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.FromString,
+                _registered_method=True)
         self.CreateSecurityProfile = channel.unary_unary(
                 '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/CreateSecurityProfile',
                 request_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.CreateProfile.SerializeToString,
@@ -50,12 +55,28 @@ class SecurityProfileManagementStub(object):
                 request_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.UpdateProfile.SerializeToString,
                 response_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.FromString,
                 _registered_method=True)
+        self.GenerateKeypair = channel.unary_unary(
+                '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/GenerateKeypair',
+                request_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.SerializeToString,
+                response_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.FromString,
+                _registered_method=True)
+        self.RotateKeypair = channel.unary_unary(
+                '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/RotateKeypair',
+                request_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.SerializeToString,
+                response_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.FromString,
+                _registered_method=True)
 
 
 class SecurityProfileManagementServicer(object):
     """Missing associated documentation comment in .proto file."""
 
     def ReadAll(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ReadOne(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -73,6 +94,18 @@ class SecurityProfileManagementServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GenerateKeypair(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RotateKeypair(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_SecurityProfileManagementServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -80,6 +113,11 @@ def add_SecurityProfileManagementServicer_to_server(servicer, server):
                     servicer.ReadAll,
                     request_deserializer=clappform_dot_v1_dot_commons_dot_commons__pb2.PaginationRequest.FromString,
                     response_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authorities.SerializeToString,
+            ),
+            'ReadOne': grpc.unary_unary_rpc_method_handler(
+                    servicer.ReadOne,
+                    request_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.ReadOneRequest.FromString,
+                    response_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.SerializeToString,
             ),
             'CreateSecurityProfile': grpc.unary_unary_rpc_method_handler(
                     servicer.CreateSecurityProfile,
@@ -90,6 +128,16 @@ def add_SecurityProfileManagementServicer_to_server(servicer, server):
                     servicer.UpdateSecurityProfile,
                     request_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.UpdateProfile.FromString,
                     response_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.SerializeToString,
+            ),
+            'GenerateKeypair': grpc.unary_unary_rpc_method_handler(
+                    servicer.GenerateKeypair,
+                    request_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.FromString,
+                    response_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.SerializeToString,
+            ),
+            'RotateKeypair': grpc.unary_unary_rpc_method_handler(
+                    servicer.RotateKeypair,
+                    request_deserializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.FromString,
+                    response_serializer=clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -119,6 +167,33 @@ class SecurityProfileManagement(object):
             '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/ReadAll',
             clappform_dot_v1_dot_commons_dot_commons__pb2.PaginationRequest.SerializeToString,
             clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authorities.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ReadOne(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/ReadOne',
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.ReadOneRequest.SerializeToString,
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.FromString,
             options,
             channel_credentials,
             insecure,
@@ -173,6 +248,60 @@ class SecurityProfileManagement(object):
             '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/UpdateSecurityProfile',
             clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.UpdateProfile.SerializeToString,
             clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Authority.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GenerateKeypair(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/GenerateKeypair',
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.SerializeToString,
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RotateKeypair(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/clappform.authoriser.v1.security_profile.SecurityProfileManagement/RotateKeypair',
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.KeypairRequest.SerializeToString,
+            clappform_dot_authoriser_dot_v1_dot_security__profile_dot_security__profile__pb2.Keypair.FromString,
             options,
             channel_credentials,
             insecure,

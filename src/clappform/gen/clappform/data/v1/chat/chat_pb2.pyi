@@ -287,18 +287,34 @@ class Message(_message.Message):
     def __init__(self, id: _Optional[str] = ..., sender: _Optional[str] = ..., content: _Optional[str] = ..., timestamp: _Optional[int] = ..., chunk: _Optional[int] = ..., context: _Optional[_Iterable[_Union[ContextItem, _Mapping]]] = ...) -> None: ...
 
 class Widget(_message.Message):
-    __slots__ = ("id", "name", "queries", "data", "type")
+    __slots__ = ("id", "name", "queries", "data", "type", "deep_dive", "pagination")
     ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     QUERIES_FIELD_NUMBER: _ClassVar[int]
     DATA_FIELD_NUMBER: _ClassVar[int]
     TYPE_FIELD_NUMBER: _ClassVar[int]
+    DEEP_DIVE_FIELD_NUMBER: _ClassVar[int]
+    PAGINATION_FIELD_NUMBER: _ClassVar[int]
     id: str
     name: str
     queries: _containers.RepeatedScalarFieldContainer[str]
     data: str
     type: str
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., queries: _Optional[_Iterable[str]] = ..., data: _Optional[str] = ..., type: _Optional[str] = ...) -> None: ...
+    deep_dive: bytes
+    pagination: WidgetPagination
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., queries: _Optional[_Iterable[str]] = ..., data: _Optional[str] = ..., type: _Optional[str] = ..., deep_dive: _Optional[bytes] = ..., pagination: _Optional[_Union[WidgetPagination, _Mapping]] = ...) -> None: ...
+
+class WidgetPagination(_message.Message):
+    __slots__ = ("page", "batch_size", "total", "total_pages")
+    PAGE_FIELD_NUMBER: _ClassVar[int]
+    BATCH_SIZE_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_PAGES_FIELD_NUMBER: _ClassVar[int]
+    page: int
+    batch_size: int
+    total: int
+    total_pages: int
+    def __init__(self, page: _Optional[int] = ..., batch_size: _Optional[int] = ..., total: _Optional[int] = ..., total_pages: _Optional[int] = ...) -> None: ...
 
 class File(_message.Message):
     __slots__ = ("id", "name", "metadata_collection")
