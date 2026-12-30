@@ -46,6 +46,27 @@ class theme(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     SUCCESS: _ClassVar[theme]
     WARNING: _ClassVar[theme]
     ERROR: _ClassVar[theme]
+
+class EmailLayout(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    EMAIL_LAYOUT_UNSPECIFIED: _ClassVar[EmailLayout]
+    EMAIL_LAYOUT_STANDARD: _ClassVar[EmailLayout]
+    EMAIL_LAYOUT_COMPACT: _ClassVar[EmailLayout]
+    EMAIL_LAYOUT_NONE: _ClassVar[EmailLayout]
+
+class BlockTone(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    BLOCK_TONE_NEUTRAL: _ClassVar[BlockTone]
+    BLOCK_TONE_INFO: _ClassVar[BlockTone]
+    BLOCK_TONE_SUCCESS: _ClassVar[BlockTone]
+    BLOCK_TONE_WARNING: _ClassVar[BlockTone]
+    BLOCK_TONE_ERROR: _ClassVar[BlockTone]
+
+class ColumnAlign(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    COLUMN_ALIGN_LEFT: _ClassVar[ColumnAlign]
+    COLUMN_ALIGN_CENTER: _ClassVar[ColumnAlign]
+    COLUMN_ALIGN_RIGHT: _ClassVar[ColumnAlign]
 UNSPECIFIED_CHANNEL: channel
 EMAIL: channel
 TEAMS: channel
@@ -70,6 +91,18 @@ INFO: theme
 SUCCESS: theme
 WARNING: theme
 ERROR: theme
+EMAIL_LAYOUT_UNSPECIFIED: EmailLayout
+EMAIL_LAYOUT_STANDARD: EmailLayout
+EMAIL_LAYOUT_COMPACT: EmailLayout
+EMAIL_LAYOUT_NONE: EmailLayout
+BLOCK_TONE_NEUTRAL: BlockTone
+BLOCK_TONE_INFO: BlockTone
+BLOCK_TONE_SUCCESS: BlockTone
+BLOCK_TONE_WARNING: BlockTone
+BLOCK_TONE_ERROR: BlockTone
+COLUMN_ALIGN_LEFT: ColumnAlign
+COLUMN_ALIGN_CENTER: ColumnAlign
+COLUMN_ALIGN_RIGHT: ColumnAlign
 
 class Recipient(_message.Message):
     __slots__ = ("user_id", "user_first_name", "user_last_name", "user_email", "user_phone", "variables")
@@ -116,7 +149,7 @@ class Attachment(_message.Message):
     def __init__(self, filename: _Optional[str] = ..., content_type: _Optional[str] = ..., content: _Optional[bytes] = ..., disposition: _Optional[str] = ..., content_id: _Optional[str] = ...) -> None: ...
 
 class EmailContent(_message.Message):
-    __slots__ = ("subject", "body", "facts", "is_html", "attachments", "template_id", "from_email", "from_name", "category", "reply_to")
+    __slots__ = ("subject", "body", "facts", "is_html", "attachments", "template_id", "from_email", "from_name", "category", "reply_to", "layout", "subtitle", "blocks", "locale", "preview_text")
     SUBJECT_FIELD_NUMBER: _ClassVar[int]
     BODY_FIELD_NUMBER: _ClassVar[int]
     FACTS_FIELD_NUMBER: _ClassVar[int]
@@ -127,6 +160,11 @@ class EmailContent(_message.Message):
     FROM_NAME_FIELD_NUMBER: _ClassVar[int]
     CATEGORY_FIELD_NUMBER: _ClassVar[int]
     REPLY_TO_FIELD_NUMBER: _ClassVar[int]
+    LAYOUT_FIELD_NUMBER: _ClassVar[int]
+    SUBTITLE_FIELD_NUMBER: _ClassVar[int]
+    BLOCKS_FIELD_NUMBER: _ClassVar[int]
+    LOCALE_FIELD_NUMBER: _ClassVar[int]
+    PREVIEW_TEXT_FIELD_NUMBER: _ClassVar[int]
     subject: str
     body: str
     facts: bytes
@@ -137,7 +175,148 @@ class EmailContent(_message.Message):
     from_name: str
     category: _containers.RepeatedScalarFieldContainer[str]
     reply_to: str
-    def __init__(self, subject: _Optional[str] = ..., body: _Optional[str] = ..., facts: _Optional[bytes] = ..., is_html: bool = ..., attachments: _Optional[_Iterable[_Union[Attachment, _Mapping]]] = ..., template_id: _Optional[str] = ..., from_email: _Optional[str] = ..., from_name: _Optional[str] = ..., category: _Optional[_Iterable[str]] = ..., reply_to: _Optional[str] = ...) -> None: ...
+    layout: EmailLayout
+    subtitle: str
+    blocks: _containers.RepeatedCompositeFieldContainer[EmailBlock]
+    locale: str
+    preview_text: str
+    def __init__(self, subject: _Optional[str] = ..., body: _Optional[str] = ..., facts: _Optional[bytes] = ..., is_html: bool = ..., attachments: _Optional[_Iterable[_Union[Attachment, _Mapping]]] = ..., template_id: _Optional[str] = ..., from_email: _Optional[str] = ..., from_name: _Optional[str] = ..., category: _Optional[_Iterable[str]] = ..., reply_to: _Optional[str] = ..., layout: _Optional[_Union[EmailLayout, str]] = ..., subtitle: _Optional[str] = ..., blocks: _Optional[_Iterable[_Union[EmailBlock, _Mapping]]] = ..., locale: _Optional[str] = ..., preview_text: _Optional[str] = ...) -> None: ...
+
+class EmailBlock(_message.Message):
+    __slots__ = ("heading", "paragraph", "stats", "key_value", "table", "callout", "button", "divider", "image")
+    HEADING_FIELD_NUMBER: _ClassVar[int]
+    PARAGRAPH_FIELD_NUMBER: _ClassVar[int]
+    STATS_FIELD_NUMBER: _ClassVar[int]
+    KEY_VALUE_FIELD_NUMBER: _ClassVar[int]
+    TABLE_FIELD_NUMBER: _ClassVar[int]
+    CALLOUT_FIELD_NUMBER: _ClassVar[int]
+    BUTTON_FIELD_NUMBER: _ClassVar[int]
+    DIVIDER_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    heading: HeadingBlock
+    paragraph: ParagraphBlock
+    stats: StatsBlock
+    key_value: KeyValueBlock
+    table: TableBlock
+    callout: CalloutBlock
+    button: ButtonBlock
+    divider: DividerBlock
+    image: ImageBlock
+    def __init__(self, heading: _Optional[_Union[HeadingBlock, _Mapping]] = ..., paragraph: _Optional[_Union[ParagraphBlock, _Mapping]] = ..., stats: _Optional[_Union[StatsBlock, _Mapping]] = ..., key_value: _Optional[_Union[KeyValueBlock, _Mapping]] = ..., table: _Optional[_Union[TableBlock, _Mapping]] = ..., callout: _Optional[_Union[CalloutBlock, _Mapping]] = ..., button: _Optional[_Union[ButtonBlock, _Mapping]] = ..., divider: _Optional[_Union[DividerBlock, _Mapping]] = ..., image: _Optional[_Union[ImageBlock, _Mapping]] = ...) -> None: ...
+
+class HeadingBlock(_message.Message):
+    __slots__ = ("text", "level")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    LEVEL_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    level: int
+    def __init__(self, text: _Optional[str] = ..., level: _Optional[int] = ...) -> None: ...
+
+class ParagraphBlock(_message.Message):
+    __slots__ = ("text",)
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    def __init__(self, text: _Optional[str] = ...) -> None: ...
+
+class Stat(_message.Message):
+    __slots__ = ("value", "label", "tone")
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    LABEL_FIELD_NUMBER: _ClassVar[int]
+    TONE_FIELD_NUMBER: _ClassVar[int]
+    value: str
+    label: str
+    tone: BlockTone
+    def __init__(self, value: _Optional[str] = ..., label: _Optional[str] = ..., tone: _Optional[_Union[BlockTone, str]] = ...) -> None: ...
+
+class StatsBlock(_message.Message):
+    __slots__ = ("items",)
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    items: _containers.RepeatedCompositeFieldContainer[Stat]
+    def __init__(self, items: _Optional[_Iterable[_Union[Stat, _Mapping]]] = ...) -> None: ...
+
+class KeyValueItem(_message.Message):
+    __slots__ = ("key", "value")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    value: str
+    def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+
+class KeyValueBlock(_message.Message):
+    __slots__ = ("title", "items")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    items: _containers.RepeatedCompositeFieldContainer[KeyValueItem]
+    def __init__(self, title: _Optional[str] = ..., items: _Optional[_Iterable[_Union[KeyValueItem, _Mapping]]] = ...) -> None: ...
+
+class TableColumn(_message.Message):
+    __slots__ = ("header", "align")
+    HEADER_FIELD_NUMBER: _ClassVar[int]
+    ALIGN_FIELD_NUMBER: _ClassVar[int]
+    header: str
+    align: ColumnAlign
+    def __init__(self, header: _Optional[str] = ..., align: _Optional[_Union[ColumnAlign, str]] = ...) -> None: ...
+
+class TableCell(_message.Message):
+    __slots__ = ("text", "tone", "bold")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    TONE_FIELD_NUMBER: _ClassVar[int]
+    BOLD_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    tone: BlockTone
+    bold: bool
+    def __init__(self, text: _Optional[str] = ..., tone: _Optional[_Union[BlockTone, str]] = ..., bold: bool = ...) -> None: ...
+
+class TableRow(_message.Message):
+    __slots__ = ("cells",)
+    CELLS_FIELD_NUMBER: _ClassVar[int]
+    cells: _containers.RepeatedCompositeFieldContainer[TableCell]
+    def __init__(self, cells: _Optional[_Iterable[_Union[TableCell, _Mapping]]] = ...) -> None: ...
+
+class TableBlock(_message.Message):
+    __slots__ = ("title", "columns", "rows")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    COLUMNS_FIELD_NUMBER: _ClassVar[int]
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    columns: _containers.RepeatedCompositeFieldContainer[TableColumn]
+    rows: _containers.RepeatedCompositeFieldContainer[TableRow]
+    def __init__(self, title: _Optional[str] = ..., columns: _Optional[_Iterable[_Union[TableColumn, _Mapping]]] = ..., rows: _Optional[_Iterable[_Union[TableRow, _Mapping]]] = ...) -> None: ...
+
+class CalloutBlock(_message.Message):
+    __slots__ = ("tone", "title", "text")
+    TONE_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    tone: BlockTone
+    title: str
+    text: str
+    def __init__(self, tone: _Optional[_Union[BlockTone, str]] = ..., title: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class ButtonBlock(_message.Message):
+    __slots__ = ("text", "url")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    url: str
+    def __init__(self, text: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...
+
+class DividerBlock(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class ImageBlock(_message.Message):
+    __slots__ = ("url", "alt", "width", "link_url")
+    URL_FIELD_NUMBER: _ClassVar[int]
+    ALT_FIELD_NUMBER: _ClassVar[int]
+    WIDTH_FIELD_NUMBER: _ClassVar[int]
+    LINK_URL_FIELD_NUMBER: _ClassVar[int]
+    url: str
+    alt: str
+    width: int
+    link_url: str
+    def __init__(self, url: _Optional[str] = ..., alt: _Optional[str] = ..., width: _Optional[int] = ..., link_url: _Optional[str] = ...) -> None: ...
 
 class TeamsContent(_message.Message):
     __slots__ = ("subject", "body", "facts", "attachments", "webhook_url")

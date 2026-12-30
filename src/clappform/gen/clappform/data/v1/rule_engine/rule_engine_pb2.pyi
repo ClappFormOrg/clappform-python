@@ -1,4 +1,5 @@
 from clappform.gen.google.api import annotations_pb2 as _annotations_pb2
+from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from clappform.gen.grpc.gateway.protoc_gen_openapiv2.options import annotations_pb2 as _annotations_pb2_1
 from clappform.gen.clappform.v1.commons import commons_pb2 as _commons_pb2
 from google.protobuf.internal import containers as _containers
@@ -232,7 +233,7 @@ class PreviewRuleRequest(_message.Message):
     def __init__(self, rule: _Optional[_Union[Rule, _Mapping]] = ...) -> None: ...
 
 class PreviewRuleResponse(_message.Message):
-    __slots__ = ("matched_count", "sample_docs", "recipient_count", "recipients_dropped", "rendered_subject", "rendered_body", "validation_warnings")
+    __slots__ = ("matched_count", "sample_docs", "recipient_count", "recipients_dropped", "rendered_subject", "rendered_body", "validation_warnings", "opted_out_count", "recipient_emails")
     MATCHED_COUNT_FIELD_NUMBER: _ClassVar[int]
     SAMPLE_DOCS_FIELD_NUMBER: _ClassVar[int]
     RECIPIENT_COUNT_FIELD_NUMBER: _ClassVar[int]
@@ -240,6 +241,8 @@ class PreviewRuleResponse(_message.Message):
     RENDERED_SUBJECT_FIELD_NUMBER: _ClassVar[int]
     RENDERED_BODY_FIELD_NUMBER: _ClassVar[int]
     VALIDATION_WARNINGS_FIELD_NUMBER: _ClassVar[int]
+    OPTED_OUT_COUNT_FIELD_NUMBER: _ClassVar[int]
+    RECIPIENT_EMAILS_FIELD_NUMBER: _ClassVar[int]
     matched_count: int
     sample_docs: _containers.RepeatedScalarFieldContainer[bytes]
     recipient_count: int
@@ -247,7 +250,31 @@ class PreviewRuleResponse(_message.Message):
     rendered_subject: str
     rendered_body: str
     validation_warnings: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, matched_count: _Optional[int] = ..., sample_docs: _Optional[_Iterable[bytes]] = ..., recipient_count: _Optional[int] = ..., recipients_dropped: _Optional[int] = ..., rendered_subject: _Optional[str] = ..., rendered_body: _Optional[str] = ..., validation_warnings: _Optional[_Iterable[str]] = ...) -> None: ...
+    opted_out_count: int
+    recipient_emails: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, matched_count: _Optional[int] = ..., sample_docs: _Optional[_Iterable[bytes]] = ..., recipient_count: _Optional[int] = ..., recipients_dropped: _Optional[int] = ..., rendered_subject: _Optional[str] = ..., rendered_body: _Optional[str] = ..., validation_warnings: _Optional[_Iterable[str]] = ..., opted_out_count: _Optional[int] = ..., recipient_emails: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class RunRuleNowRequest(_message.Message):
+    __slots__ = ("rule_id", "since", "until")
+    RULE_ID_FIELD_NUMBER: _ClassVar[int]
+    SINCE_FIELD_NUMBER: _ClassVar[int]
+    UNTIL_FIELD_NUMBER: _ClassVar[int]
+    rule_id: str
+    since: _timestamp_pb2.Timestamp
+    until: _timestamp_pb2.Timestamp
+    def __init__(self, rule_id: _Optional[str] = ..., since: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., until: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class RunRuleNowResponse(_message.Message):
+    __slots__ = ("batch_id", "matched_count", "recipients_notified", "error")
+    BATCH_ID_FIELD_NUMBER: _ClassVar[int]
+    MATCHED_COUNT_FIELD_NUMBER: _ClassVar[int]
+    RECIPIENTS_NOTIFIED_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    batch_id: str
+    matched_count: int
+    recipients_notified: int
+    error: str
+    def __init__(self, batch_id: _Optional[str] = ..., matched_count: _Optional[int] = ..., recipients_notified: _Optional[int] = ..., error: _Optional[str] = ...) -> None: ...
 
 class TestFireRuleRequest(_message.Message):
     __slots__ = ("id",)

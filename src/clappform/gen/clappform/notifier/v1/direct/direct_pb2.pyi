@@ -1,5 +1,6 @@
 from clappform.gen.google.api import annotations_pb2 as _annotations_pb2
 from clappform.gen.grpc.gateway.protoc_gen_openapiv2.options import annotations_pb2 as _annotations_pb2_1
+from clappform.gen.clappform.notifier.v1.batch import batch_pb2 as _batch_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -41,7 +42,7 @@ class DirectAction(_message.Message):
     def __init__(self, text: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...
 
 class DirectEmailRequest(_message.Message):
-    __slots__ = ("to", "subject", "body", "is_html", "template_id", "connection_id", "priority", "theme", "facts", "actions")
+    __slots__ = ("to", "subject", "body", "is_html", "template_id", "connection_id", "priority", "theme", "facts", "actions", "layout", "subtitle", "blocks", "locale", "preview_text")
     class FactsEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -59,6 +60,11 @@ class DirectEmailRequest(_message.Message):
     THEME_FIELD_NUMBER: _ClassVar[int]
     FACTS_FIELD_NUMBER: _ClassVar[int]
     ACTIONS_FIELD_NUMBER: _ClassVar[int]
+    LAYOUT_FIELD_NUMBER: _ClassVar[int]
+    SUBTITLE_FIELD_NUMBER: _ClassVar[int]
+    BLOCKS_FIELD_NUMBER: _ClassVar[int]
+    LOCALE_FIELD_NUMBER: _ClassVar[int]
+    PREVIEW_TEXT_FIELD_NUMBER: _ClassVar[int]
     to: str
     subject: str
     body: str
@@ -69,7 +75,12 @@ class DirectEmailRequest(_message.Message):
     theme: DirectTheme
     facts: _containers.ScalarMap[str, str]
     actions: _containers.RepeatedCompositeFieldContainer[DirectAction]
-    def __init__(self, to: _Optional[str] = ..., subject: _Optional[str] = ..., body: _Optional[str] = ..., is_html: bool = ..., template_id: _Optional[str] = ..., connection_id: _Optional[str] = ..., priority: _Optional[_Union[DirectPriority, str]] = ..., theme: _Optional[_Union[DirectTheme, str]] = ..., facts: _Optional[_Mapping[str, str]] = ..., actions: _Optional[_Iterable[_Union[DirectAction, _Mapping]]] = ...) -> None: ...
+    layout: _batch_pb2.EmailLayout
+    subtitle: str
+    blocks: _containers.RepeatedCompositeFieldContainer[_batch_pb2.EmailBlock]
+    locale: str
+    preview_text: str
+    def __init__(self, to: _Optional[str] = ..., subject: _Optional[str] = ..., body: _Optional[str] = ..., is_html: bool = ..., template_id: _Optional[str] = ..., connection_id: _Optional[str] = ..., priority: _Optional[_Union[DirectPriority, str]] = ..., theme: _Optional[_Union[DirectTheme, str]] = ..., facts: _Optional[_Mapping[str, str]] = ..., actions: _Optional[_Iterable[_Union[DirectAction, _Mapping]]] = ..., layout: _Optional[_Union[_batch_pb2.EmailLayout, str]] = ..., subtitle: _Optional[str] = ..., blocks: _Optional[_Iterable[_Union[_batch_pb2.EmailBlock, _Mapping]]] = ..., locale: _Optional[str] = ..., preview_text: _Optional[str] = ...) -> None: ...
 
 class DirectWhatsAppTemplateRequest(_message.Message):
     __slots__ = ("phone_number", "template_name", "language_code", "connection_id", "priority", "theme")

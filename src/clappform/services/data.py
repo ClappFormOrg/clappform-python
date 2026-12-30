@@ -2435,9 +2435,11 @@ class RuleManagement(_runtime.ServiceBase):
     ) -> _m_clappform_data_v1_rule_engine_rule_engine.PreviewRuleResponse:
         """Evaluate a rule WITHOUT writing log or dispatching.
 
-        Returns matched
-        count, top-5 sample documents, resolved recipient count (post
-        opt-out), and the rendered subject/body for the first recipient.
+        Returns
+        matched count, top-5 sample documents, resolved recipient count
+        (post opt-out), opted-out count, a capped sample of resolved
+        recipient emails, and the rendered subject/body for the first
+        recipient. Safe to call against an unsaved rule.
 
         RPC: /clappform.data.v1.rule_engine.RuleManagement/PreviewRule (unary-unary)
         """
@@ -2478,6 +2480,47 @@ class RuleManagement(_runtime.ServiceBase):
             _request,
             _m_clappform_data_v1_rule_engine_rule_engine.TestFireRuleRequest,
             _m_clappform_data_v1_rule_engine_rule_engine.TestFireRuleResponse,
+            timeout=timeout,
+            metadata=metadata,
+            location=location,
+        )
+
+    def run_rule_now(
+        self,
+        request: _m_clappform_data_v1_rule_engine_rule_engine.RunRuleNowRequest | None = None,
+        *,
+        rule_id: str | None = None,
+        since: _m_google_protobuf_timestamp.Timestamp | Mapping[str, Any] | None = None,
+        until: _m_google_protobuf_timestamp.Timestamp | Mapping[str, Any] | None = None,
+        timeout: float | None = None,
+        metadata: tuple[tuple[str, str], ...] | None = None,
+        location: str | None = None,
+    ) -> _m_clappform_data_v1_rule_engine_rule_engine.RunRuleNowResponse:
+        """Force an immediate evaluation of a saved rule against its normal recipient list, bypassing cooldown.
+
+        Unlike TestFireRule, this is
+        intended for operator replay after an incident: dispatch goes to
+        the real recipients and the execution log is marked status="replay"
+        so cooldown logic and audit dashboards can distinguish the run from
+        a scheduled fire. Optional since/until override the evaluation
+        window for absence and aggregate_threshold rules.
+
+        RPC: /clappform.data.v1.rule_engine.RuleManagement/RunRuleNow (unary-unary)
+
+        Args:
+            rule_id: Saved rule to replay. Required.
+            since: Optional window override for absence and aggregate_threshold
+                evaluators. When unset, the evaluator uses its default "now"
+                window. MATCH rules ignore both fields.
+        """
+        _provided = {_k: _v for _k, _v in (("rule_id", rule_id), ("since", since), ("until", until),) if _v is not None}
+        _request = _runtime.build_request(_m_clappform_data_v1_rule_engine_rule_engine.RunRuleNowRequest, request, _provided)
+        return self._caller.invoke(
+            "unary_unary",
+            "/clappform.data.v1.rule_engine.RuleManagement/RunRuleNow",
+            _request,
+            _m_clappform_data_v1_rule_engine_rule_engine.RunRuleNowRequest,
+            _m_clappform_data_v1_rule_engine_rule_engine.RunRuleNowResponse,
             timeout=timeout,
             metadata=metadata,
             location=location,

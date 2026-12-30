@@ -1099,6 +1099,32 @@ class SecurityProfileManagement(_runtime.ServiceBase):
                 break
             _page += 1
 
+    def read_one(
+        self,
+        request: _m_clappform_authoriser_v1_security_profile_security_profile.ReadOneRequest | None = None,
+        *,
+        authority: str | None = None,
+        timeout: float | None = None,
+        metadata: tuple[tuple[str, str], ...] | None = None,
+        location: str | None = None,
+    ) -> _m_clappform_authoriser_v1_security_profile_security_profile.Authority:
+        """Get a single security profile with its full non-secret configuration
+
+        RPC: /clappform.authoriser.v1.security_profile.SecurityProfileManagement/ReadOne (unary-unary)
+        """
+        _provided = {_k: _v for _k, _v in (("authority", authority),) if _v is not None}
+        _request = _runtime.build_request(_m_clappform_authoriser_v1_security_profile_security_profile.ReadOneRequest, request, _provided)
+        return self._caller.invoke(
+            "unary_unary",
+            "/clappform.authoriser.v1.security_profile.SecurityProfileManagement/ReadOne",
+            _request,
+            _m_clappform_authoriser_v1_security_profile_security_profile.ReadOneRequest,
+            _m_clappform_authoriser_v1_security_profile_security_profile.Authority,
+            timeout=timeout,
+            metadata=metadata,
+            location=location,
+        )
+
     def create_security_profile(
         self,
         request: _m_clappform_authoriser_v1_security_profile_security_profile.CreateProfile | None = None,
@@ -1113,6 +1139,12 @@ class SecurityProfileManagement(_runtime.ServiceBase):
         default_roles: Sequence[str] | None = None,
         auto_initiate: bool | None = None,
         default_user_info: bytes | None = None,
+        issuer_url: str | None = None,
+        role_claim: str | None = None,
+        scopes: str | None = None,
+        role_mappings: Sequence[_m_clappform_authoriser_v1_security_profile_security_profile.RoleMapping | Mapping[str, Any]] | None = None,
+        scim_token: bytes | None = None,
+        auth_method: str | None = None,
         timeout: float | None = None,
         metadata: tuple[tuple[str, str], ...] | None = None,
         location: str | None = None,
@@ -1120,8 +1152,15 @@ class SecurityProfileManagement(_runtime.ServiceBase):
         """Create new security profile for Azure Single Sign On (SSO)
 
         RPC: /clappform.authoriser.v1.security_profile.SecurityProfileManagement/CreateSecurityProfile (unary-unary)
+
+        Args:
+            issuer_url: OIDC issuer; empty = Microsoft Entra derived from client_id
+            role_claim: claim carrying group/role values; empty = "groups"
+            scopes: space-separated OAuth scopes; empty = "openid profile email"
+            scim_token: write-only secret for the SCIM provisioning endpoint; stored hashed, never returned
+            auth_method: OIDC client auth: empty = "client_secret" (default), or "private_key_jwt"
         """
-        _provided = {_k: _v for _k, _v in (("authority", authority), ("client_id", client_id), ("app_id", app_id), ("type", type), ("certificate", certificate), ("private_key", private_key), ("webhook_secret", webhook_secret), ("default_roles", default_roles), ("auto_initiate", auto_initiate), ("default_user_info", default_user_info),) if _v is not None}
+        _provided = {_k: _v for _k, _v in (("authority", authority), ("client_id", client_id), ("app_id", app_id), ("type", type), ("certificate", certificate), ("private_key", private_key), ("webhook_secret", webhook_secret), ("default_roles", default_roles), ("auto_initiate", auto_initiate), ("default_user_info", default_user_info), ("issuer_url", issuer_url), ("role_claim", role_claim), ("scopes", scopes), ("role_mappings", role_mappings), ("scim_token", scim_token), ("auth_method", auth_method),) if _v is not None}
         _request = _runtime.build_request(_m_clappform_authoriser_v1_security_profile_security_profile.CreateProfile, request, _provided)
         return self._caller.invoke(
             "unary_unary",
@@ -1146,6 +1185,12 @@ class SecurityProfileManagement(_runtime.ServiceBase):
         default_roles: Sequence[str] | None = None,
         auto_initiate: bool | None = None,
         default_user_info: bytes | None = None,
+        issuer_url: str | None = None,
+        role_claim: str | None = None,
+        scopes: str | None = None,
+        role_mappings: Sequence[_m_clappform_authoriser_v1_security_profile_security_profile.RoleMapping | Mapping[str, Any]] | None = None,
+        scim_token: bytes | None = None,
+        auth_method: str | None = None,
         timeout: float | None = None,
         metadata: tuple[tuple[str, str], ...] | None = None,
         location: str | None = None,
@@ -1153,8 +1198,19 @@ class SecurityProfileManagement(_runtime.ServiceBase):
         """Update existing security profile for Azure Single Sign On (SSO)
 
         RPC: /clappform.authoriser.v1.security_profile.SecurityProfileManagement/UpdateSecurityProfile (unary-unary)
+
+        Args:
+            issuer_url: For the three optional strings below: field absent = keep current value,
+                explicit empty string = reset to the default documented on CreateProfile.
+            role_mappings: Full-replace semantics: the submitted list becomes the entire mapping set.
+            scim_token: Write-only secret for the SCIM provisioning endpoint; stored hashed,
+                never returned. Absent = unchanged, non-empty = rotate, explicit empty =
+                revoke the token and disable SCIM for this profile.
+            auth_method: OIDC client authentication method. Absent = unchanged; explicit empty
+                string = reset to "client_secret"; "private_key_jwt" requires a keypair
+                to already exist on the profile (generate one first).
         """
-        _provided = {_k: _v for _k, _v in (("authority", authority), ("app_id", app_id), ("certificate", certificate), ("private_key", private_key), ("webhook_secret", webhook_secret), ("default_roles", default_roles), ("auto_initiate", auto_initiate), ("default_user_info", default_user_info),) if _v is not None}
+        _provided = {_k: _v for _k, _v in (("authority", authority), ("app_id", app_id), ("certificate", certificate), ("private_key", private_key), ("webhook_secret", webhook_secret), ("default_roles", default_roles), ("auto_initiate", auto_initiate), ("default_user_info", default_user_info), ("issuer_url", issuer_url), ("role_claim", role_claim), ("scopes", scopes), ("role_mappings", role_mappings), ("scim_token", scim_token), ("auth_method", auth_method),) if _v is not None}
         _request = _runtime.build_request(_m_clappform_authoriser_v1_security_profile_security_profile.UpdateProfile, request, _provided)
         return self._caller.invoke(
             "unary_unary",
@@ -1162,6 +1218,58 @@ class SecurityProfileManagement(_runtime.ServiceBase):
             _request,
             _m_clappform_authoriser_v1_security_profile_security_profile.UpdateProfile,
             _m_clappform_authoriser_v1_security_profile_security_profile.Authority,
+            timeout=timeout,
+            metadata=metadata,
+            location=location,
+        )
+
+    def generate_keypair(
+        self,
+        request: _m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest | None = None,
+        *,
+        authority: str | None = None,
+        timeout: float | None = None,
+        metadata: tuple[tuple[str, str], ...] | None = None,
+        location: str | None = None,
+    ) -> _m_clappform_authoriser_v1_security_profile_security_profile.Keypair:
+        """Generate an RSA keypair for private_key_jwt client authentication; stores the private key encrypted and returns only the public key (PEM + JWK)
+
+        RPC: /clappform.authoriser.v1.security_profile.SecurityProfileManagement/GenerateKeypair (unary-unary)
+        """
+        _provided = {_k: _v for _k, _v in (("authority", authority),) if _v is not None}
+        _request = _runtime.build_request(_m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest, request, _provided)
+        return self._caller.invoke(
+            "unary_unary",
+            "/clappform.authoriser.v1.security_profile.SecurityProfileManagement/GenerateKeypair",
+            _request,
+            _m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest,
+            _m_clappform_authoriser_v1_security_profile_security_profile.Keypair,
+            timeout=timeout,
+            metadata=metadata,
+            location=location,
+        )
+
+    def rotate_keypair(
+        self,
+        request: _m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest | None = None,
+        *,
+        authority: str | None = None,
+        timeout: float | None = None,
+        metadata: tuple[tuple[str, str], ...] | None = None,
+        location: str | None = None,
+    ) -> _m_clappform_authoriser_v1_security_profile_security_profile.Keypair:
+        """Rotate the private_key_jwt keypair; the previous public key is retained until a login succeeds under the new key, then cleared automatically
+
+        RPC: /clappform.authoriser.v1.security_profile.SecurityProfileManagement/RotateKeypair (unary-unary)
+        """
+        _provided = {_k: _v for _k, _v in (("authority", authority),) if _v is not None}
+        _request = _runtime.build_request(_m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest, request, _provided)
+        return self._caller.invoke(
+            "unary_unary",
+            "/clappform.authoriser.v1.security_profile.SecurityProfileManagement/RotateKeypair",
+            _request,
+            _m_clappform_authoriser_v1_security_profile_security_profile.KeypairRequest,
+            _m_clappform_authoriser_v1_security_profile_security_profile.Keypair,
             timeout=timeout,
             metadata=metadata,
             location=location,
